@@ -27,7 +27,7 @@ You can also reach us at bookings@paulshomemade.co.za or 061 407 3799.
 **Quote form** (Get a Quote): your name, email address and phone number (optional); your
 event type, date, start and end time and guest count; the venue name, venue type and venue
 address; the setups and quantities you choose; any custom branding notes and special
-requests you type in.
+requests you type in; and where you heard about us (optional).
 
 **Contact form**: your name, surname (optional), email address, phone number (optional) and
 your message.

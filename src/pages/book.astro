@@ -19,6 +19,18 @@ const eventTypes = [
 
 const venueTypes = ['Indoor', 'Outdoor', 'Both'];
 
+// Optional. Values must match the backend's HEARD_ABOUT keys (app/models/event.py);
+// one it does not know is stored as Other, never refused.
+const heardAbout = [
+  { value: 'instagram', label: 'Instagram' },
+  { value: 'facebook', label: 'Facebook' },
+  { value: 'google', label: 'Google search' },
+  { value: 'friend', label: 'A friend or family' },
+  { value: 'market', label: 'I saw you at a market or event' },
+  { value: 'booked_before', label: 'I have booked you before' },
+  { value: 'other', label: 'Other' },
+];
+
 // 30-minute time slots (00:00–23:30). A <select> guarantees 30-min-only
 // selection on every device — native time inputs ignore `step` on mobile.
 const timeSlots = Array.from({ length: 48 }, (_, i) => {
@@ -213,6 +225,13 @@ const timeSlots = Array.from({ length: 48 }, (_, i) => {
           <div>
             <label for="special-requests" class="block text-sm font-medium mb-1">Special Requests</label>
             <textarea id="special-requests" name="special_requests" rows="3" placeholder="Flavour wishes, toppings, accessibility notes, anything else we should know..." class="w-full rounded-lg border border-gray-300 px-4 py-2.5 focus:ring-2 focus:ring-pauls-blue focus:border-transparent outline-none resize-y"></textarea>
+          </div>
+          <div>
+            <label for="heard-about" class="block text-sm font-medium mb-1">Where did you hear about us? (optional)</label>
+            <select id="heard-about" name="heard_about" class="w-full rounded-lg border border-gray-300 px-4 py-2.5 focus:ring-2 focus:ring-pauls-blue focus:border-transparent outline-none bg-white">
+              <option value="">Select...</option>
+              {heardAbout.map(({ value, label }) => <option value={value}>{label}</option>)}
+            </select>
           </div>
         </div>
       </fieldset>
@@ -413,6 +432,7 @@ const timeSlots = Array.from({ length: 48 }, (_, i) => {
       bains: bainsWrap.classList.contains('hidden') ? null : intOrNull(bainsInput.value),
       custom_branding: brandingToggle.checked ? orNull(brandingText.value.trim()) || 'Interested — details to follow' : null,
       special_requests: orNull(val('special_requests')),
+      heard_about: orNull(val('heard_about')),
       website: val('website'), // honeypot
     };
 
